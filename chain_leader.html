@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>链主协同机制·强制横屏版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #F4F6F9;
+            font-family: 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+            padding: 30px 20px;
+            min-width: 1100px;  /* 强制横向滚动，避免折行 */
+        }
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            padding: 28px 24px 32px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            border-bottom: 2px solid #E9EDF2;
+            padding-bottom: 18px;
+        }
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1F4A5C;
+        }
+        .grid-three {
+            display: flex;
+            gap: 28px;
+            flex-wrap: nowrap;   /* 强制不折行 */
+        }
+        .col {
+            flex: 1;
+            min-width: 0;        /* 允许收缩 */
+            background: #FFFFFF;
+            border-radius: 20px;
+        }
+        .card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-header {
+            font-size: 18px;
+            font-weight: 600;
+            padding: 16px 20px 8px;
+            border-bottom: 2px solid #F0F2F5;
+            color: #1F4A5C;
+        }
+        .card-body {
+            padding: 16px 20px 20px;
+            flex: 1;
+        }
+        .compact-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .compact-table th, .compact-table td {
+            padding: 8px 6px;
+            text-align: left;
+            border-bottom: 1px solid #F0F2F5;
+        }
+        .compact-table th {
+            background: #F0F4FA;
+            color: #1F4A5C;
+            font-weight: 600;
+        }
+        .insight-note {
+            background: #F8FBF8;
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 20px;
+            border-left: 3px solid #1F4A5C;
+            font-size: 12px;
+        }
+        .flow-horizontal {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .flow-node {
+            flex: 1;
+            background: #F9FBFE;
+            border-radius: 20px;
+            padding: 14px 10px;
+            text-align: center;
+            border-top: 3px solid;
+        }
+        .node-capital { border-top-color: #1F4A5C; }
+        .node-tech { border-top-color: #6C9EBF; }
+        .node-order { border-top-color: #9E9E9E; }
+        .node-icon { font-size: 28px; margin-bottom: 6px; color: #1F4A5C; }
+        .node-title { font-weight: 700; font-size: 14px; }
+        .node-desc { font-size: 10px; color: #6B7280; }
+        .arrow-custom { font-size: 24px; color: #6C9EBF; flex-shrink: 0; }
+        .flow-vertical-connector {
+            text-align: center;
+            margin: 8px 0;
+            font-size: 20px;
+            color: #6C9EBF;
+        }
+        .footer-note {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 11px;
+            color: #9E9E9E;
+            border-top: 1px solid #EDF2F7;
+            padding-top: 20px;
+        }
+        /* 无响应式堆叠，始终横排 */
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="header">
+        <h1><i class="fas fa-link"></i> 链主协同机制·资本-技术-产业深度融合</h1>
+        <p>基于埃斯顿、新松机器人、汇川技术、绿的谐波真实案例 | 仿真验证链主引领的产业韧性提升</p>
+    </div>
+    <div class="grid-three">
+        <!-- 左侧：案例表格 -->
+        <div class="col">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-line"></i> 真实投资案例</div>
+                <div class="card-body">
+                    <table class="compact-table">
+                        <thead><tr><th>链主企业</th><th>被投/孵化企业</th><th>轮次</th><th>融资规模</th></tr></thead>
+                        <tbody>
+                            <tr><td>埃斯顿</td><td>埃斯顿酷卓</td><td>Pre-A轮</td><td>1.3亿元</td></tr>
+                            <tr><td>新松机器人</td><td>新松半导体</td><td>战略融资</td><td>4亿元</td></tr>
+                            <tr><td>新松机器人</td><td>新施诺</td><td>A+轮</td><td>超5亿元</td></tr>
+                            <tr><td>汇川技术</td><td>产业投资基金</td><td>基金设立</td><td>总规模16亿元</td></tr>
+                            <tr><td>汇川技术(明荟)</td><td>坤维科技</td><td>B轮</td><td>未披露</td></tr>
+                            <tr><td>绿的谐波</td><td>敏实集团合资</td><td>合资设立</td><td>1000万美元</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="insight-note">
+                        <i class="fas fa-lightbulb"></i> <strong>关键发现</strong><br>
+                        链主信用传导显著提升中小企业估值，新松半导体估值增长超42%；国家先进制造基金、大基金二期等“国家队”深度参与，撬动效应明显。
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 中间：图表 -->
+        <div class="col">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-simple"></i> 资本撬动效应</div>
+                <div class="card-body">
+                    <canvas id="leverageChart" style="height:200px; width:100%"></canvas>
+                    <p style="font-size:11px; text-align:center;">图1：链主出资撬动社会/国家资本（亿元）</p>
+                    <canvas id="valuationChart" style="height:200px; width:100%; margin-top:20px"></canvas>
+                    <p style="font-size:11px; text-align:center;">图2：链主孵化企业融资前后对比</p>
+                    <div class="insight-note">
+                        <i class="fas fa-chart-line"></i> <strong>撬动系数</strong><br>
+                        埃斯顿以3000万元撬动1亿元国家基金（杠杆3.3倍），汇川技术以3亿元撬动16亿元产业基金（杠杆5.3倍）。
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 右侧：流程图 -->
+        <div class="col">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-diagram-project"></i> 三元协同·闭环流程图</div>
+                <div class="card-body">
+                    <div class="flow-horizontal">
+                        <div class="flow-node node-capital"><div class="node-icon"><i class="fas fa-building-columns"></i></div><div class="node-title">国家大基金</div><div class="node-desc">母基金引导·风险兜底</div></div>
+                        <div class="arrow-custom"><i class="fas fa-arrow-right"></i></div>
+                        <div class="flow-node node-capital"><div class="node-icon"><i class="fas fa-industry"></i></div><div class="node-title">链主企业</div><div class="node-desc">信用传导·技术验证</div></div>
+                        <div class="arrow-custom"><i class="fas fa-arrow-right"></i></div>
+                        <div class="flow-node node-order"><div class="node-icon"><i class="fas fa-microchip"></i></div><div class="node-title">中小企业</div><div class="node-desc">核心技术研发</div></div>
+                    </div>
+                    <div class="flow-vertical-connector"><i class="fas fa-arrow-down"></i> 技术溢出·资本回流 <i class="fas fa-arrow-up"></i></div>
+                    <div class="flow-horizontal">
+                        <div class="flow-node node-tech"><div class="node-icon"><i class="fas fa-chart-line"></i></div><div class="node-title">产业升级</div><div class="node-desc">韧性增强</div></div>
+                        <div class="arrow-custom"><i class="fas fa-arrow-right"></i></div>
+                        <div class="flow-node node-tech"><div class="node-icon"><i class="fas fa-chart-pie"></i></div><div class="node-title">金融市场</div><div class="node-desc">资本增值</div></div>
+                        <div class="arrow-custom"><i class="fas fa-arrow-right"></i></div>
+                        <div class="flow-node node-tech"><div class="node-icon"><i class="fas fa-repeat"></i></div><div class="node-title">资本再投入</div><div class="node-desc">研发对赌·供应链金融</div></div>
+                    </div>
+                    <div class="insight-note">
+                        <i class="fas fa-sync-alt"></i> <strong>正循环逻辑</strong><br>
+                        国家基金引导 → 链主信用传导 → 中小企业资金与技术 → 产业升级 → 资本增值 → 再投入。仿真数据：有链主协同时中小企业存活率提升42%，技术水平提升35%。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">
+        <i class="fas fa-database"></i> 数据来源：财联社、经济参考报、东方财富网、公司公告（2024-2026） | 仿真模型：Python/NumPy多智能体仿真
+    </div>
+</div>
+<script>
+    new Chart(document.getElementById('leverageChart'), {
+        type: 'bar', data: { labels: ['埃斯顿酷卓', '汇川产业基金', '新松半导体', '新施诺'], datasets: [{ label: '链主出资(亿元)', data: [0.3,3.0,0,0], backgroundColor:'#1F4A5C' }, { label: '撬动资本(亿元)', data: [1.0,13.0,4.0,5.0], backgroundColor:'#6C9EBF' }] },
+        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' } } }
+    });
+    new Chart(document.getElementById('valuationChart'), {
+        type: 'bar', data: { labels: ['新松半导体', '埃斯顿酷卓'], datasets: [{ label: '融资前估值(亿元)', data: [9.84,0], backgroundColor:'#9E9E9E' }, { label: '融资后估值/融资额(亿元)', data: [14.0,1.3], backgroundColor:'#1F4A5C' }] },
+        options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' } } }
+    });
+</script>
+</body>
+</html>
